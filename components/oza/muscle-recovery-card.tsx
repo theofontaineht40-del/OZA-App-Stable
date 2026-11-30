@@ -23,7 +23,7 @@ const STATE_COLOR: Record<RecoveryState, string> = {
   oublie: "rgba(11, 31, 30, 0.28)",
 };
 
-const LEGEND: RecoveryState[] = ["sollicite", "recuperation", "frais"];
+const LEGEND: RecoveryState[] = ["sollicite", "recuperation", "frais", "oublie"];
 
 // Carte du corps : quels muscles sont encore sollicités, en récupération ou
 // frais, d'après les exercices des séances enregistrées. Repère indicatif

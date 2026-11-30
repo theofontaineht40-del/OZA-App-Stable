@@ -116,6 +116,8 @@ export type ExerciseLog = {
   // avant cet ajout, donc toujours optionnel.
   sets?: SetLog[];
   complete: boolean;
+  // Exercice prévu au programme, quand le sportif l'a remplacé pendant la séance.
+  remplace?: string;
 };
 
 export type ProgrammeInfo = {

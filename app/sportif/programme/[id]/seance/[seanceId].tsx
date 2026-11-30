@@ -22,12 +22,16 @@ import PhotoBackground from "../../../../../components/photo-background";
 import ProgressionChart, { ProgressionPoint } from "../../../../../components/progression-chart";
 import SportifRoutine from "../../../../../components/sportif-routine";
 import PulseDot from "../../../../../components/pulse-dot";
+import ReplaceExerciseModal from "../../../../../components/replace-exercise-modal";
 import RestTimerBar from "../../../../../components/rest-timer-bar";
 import SessionCompleteOverlay from "../../../../../components/session-complete-overlay";
 import { Colors } from "../../../../../constants/colors";
 import { auth, db } from "../../../../../firebase";
 import { useRestTimer } from "../../../../../hooks/use-rest-timer";
-import { ExerciseTemplate } from "../../../../../constants/exercise-library";
+import { EXERCISE_LIBRARY, ExerciseTemplate } from "../../../../../constants/exercise-library";
+import { MaterielKey } from "../../../../../constants/onboarding";
+import { getAthleteProfile } from "../../../../../services/athlete-profile";
+import { findAlternatives } from "../../../../../services/exercise-alternatives";
 import { getExerciseLibrary } from "../../../../../services/exercises";
 import { ChargeType, getProgramme, Programme } from "../../../../../services/programmes";
 import {
@@ -57,6 +61,8 @@ type ExerciseState = {
   repetitionsPrescrites: string;
   sets: SetEntry[];
   complete: boolean;
+  // Nom prévu au programme quand le sportif a remplacé l'exercice.
+  remplace?: string;
 };
 
 // Charge la plus élevée parmi les séries réellement saisies — c'est ce qui
@@ -126,6 +132,9 @@ export default function SeanceExecutionScreen() {
   // Visuels des exercices (bibliothèque du coach auteur du programme).
   const [library, setLibrary] = useState<Map<string, ExerciseTemplate>>(new Map());
   const restTimer = useRestTimer();
+  // Matériel déclaré dans le questionnaire : filtre les exercices de remplacement.
+  const [materiel, setMateriel] = useState<MaterielKey[]>([]);
+  const [replacingId, setReplacingId] = useState<string | null>(null);
 
   // Historique de charge par nom d'exercice, à partir des séances déjà
   // loggées — même logique que app/sportif/historique.tsx, réutilisée ici
@@ -151,6 +160,10 @@ export default function SeanceExecutionScreen() {
         return;
       }
       setUid(user.uid);
+      // Sans profil, on propose simplement tout le matériel.
+      getAthleteProfile(user.uid)
+        .then((p) => setMateriel(p?.materiel ?? []))
+        .catch(() => {});
       const [snap, sessions] = await Promise.all([
         getDoc(doc(db, "users", user.uid)),
         getSessionsForSportif(user.uid),
@@ -202,6 +215,21 @@ export default function SeanceExecutionScreen() {
     setExerciseStates((prev) => ({ ...prev, [exerciceId]: { ...prev[exerciceId], ...patch } }));
   }
 
+  // Fiche d'un exercice : bibliothèque du coach, sinon bibliothèque standard.
+  function templateFor(exerciceId: string, nom: string): ExerciseTemplate | undefined {
+    const all = library.size > 0 ? [...library.values()] : EXERCISE_LIBRARY;
+    return all.find((e) => e.id === exerciceId) ?? all.find((e) => e.nom.toLowerCase() === nom.toLowerCase());
+  }
+
+  // Les charges saisies ne se transposent pas d'un exercice à l'autre.
+  function swapExercise(key: string, patch: { exerciceId: string; exerciceNom: string; remplace?: string }, charge: string) {
+    setExerciseStates((prev) => ({
+      ...prev,
+      [key]: { ...prev[key], ...patch, remplace: patch.remplace, sets: prev[key].sets.map((s) => ({ ...s, charge })), complete: false },
+    }));
+    setReplacingId(null);
+  }
+
   function toggleComplete(exerciceId: string) {
     updateExercise(exerciceId, { complete: !exerciseStates[exerciceId].complete });
   }
@@ -230,6 +258,8 @@ export default function SeanceExecutionScreen() {
       chargeReelle: maxCharge(ex.sets),
       sets: ex.sets,
       complete: ex.complete,
+      // Firestore refuse les valeurs undefined : champ présent seulement si remplacé.
+      ...(ex.remplace ? { remplace: ex.remplace } : {}),
     }));
 
     const personalRecords = detectPersonalRecords(pastSessions, exerciseLogs);
@@ -268,6 +298,18 @@ export default function SeanceExecutionScreen() {
   const doneCount = Object.values(exerciseStates).filter((e) => e.complete).length;
   const totalCount = Object.values(exerciseStates).length;
 
+  const planned = new Map(seance.blocs.flatMap((b) => b.exercices).map((e) => [e.id, e]));
+  const replacing = replacingId ? exerciseStates[replacingId] : undefined;
+  const replacingPlanned = replacingId ? planned.get(replacingId) : undefined;
+  // On cherche toujours à partir de l'exercice prévu au programme.
+  const baseTemplate = replacingPlanned && templateFor(replacingPlanned.exerciceId, replacingPlanned.exerciceNom);
+  const alternatives = baseTemplate
+    ? findAlternatives(baseTemplate, library.size > 0 ? [...library.values()] : EXERCISE_LIBRARY, {
+        materiel,
+        excludeNames: Object.values(exerciseStates).map((e) => e.exerciceNom),
+      })
+    : [];
+
   return (
     <View style={{ flex: 1 }}>
     <PhotoBackground variant="seances" tone="dark" />
@@ -296,7 +338,8 @@ export default function SeanceExecutionScreen() {
           {bloc.exercices.map((ex) => {
             const state = exerciseStates[ex.id];
             if (!state) return null;
-            const history = progressionByExercice[ex.exerciceNom] ?? [];
+            const history = progressionByExercice[state.exerciceNom] ?? [];
+            const canReplace = !!templateFor(ex.exerciceId, ex.exerciceNom);
             const last = history[history.length - 1];
             const prev = history[history.length - 2];
             const delta = last && prev ? last.value - prev.value : null;
@@ -304,11 +347,11 @@ export default function SeanceExecutionScreen() {
             return (
               <View key={ex.id} style={styles.exerciceCard}>
                 <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-                  <ExerciseThumb exercise={library.get(ex.exerciceId)} size={56} />
+                  <ExerciseThumb exercise={templateFor(state.exerciceId, state.exerciceNom)} size={56} />
                   <View style={{ flex: 1 }}>
                     <ExerciceCheck
                       complete={state.complete}
-                      name={ex.exerciceNom}
+                      name={state.exerciceNom}
                       onToggle={() => toggleComplete(ex.id)}
                     />
                   </View>
@@ -316,8 +359,17 @@ export default function SeanceExecutionScreen() {
                 <Text style={styles.prescrit}>
                   Prescrit : {ex.series} × {ex.repetitions}
                   {ex.chargeValeur ? ` · ${ex.chargeValeur} ${CHARGE_LABELS[ex.chargeType]}` : ""}
-                  {ex.poidsIndicatif ? ` · ~${ex.poidsIndicatif}kg` : ""}
+                  {ex.poidsIndicatif && !state.remplace ? ` · ~${ex.poidsIndicatif}kg` : ""}
                 </Text>
+
+                {canReplace && (
+                  <TouchableOpacity style={styles.replaceRow} onPress={() => setReplacingId(ex.id)}>
+                    <Ionicons name="swap-horizontal-outline" size={15} color={Colors.primary} />
+                    <Text style={styles.replaceText} numberOfLines={2}>
+                      {state.remplace ? `Remplace « ${state.remplace} » · changer` : "Remplacer l'exercice"}
+                    </Text>
+                  </TouchableOpacity>
+                )}
 
                 {history.length > 0 && (
                   <TouchableOpacity
@@ -440,6 +492,25 @@ export default function SeanceExecutionScreen() {
       />
     </ScrollView>
 
+    <ReplaceExerciseModal
+      currentName={replacing ? replacing.exerciceNom : null}
+      alternatives={alternatives}
+      originalName={replacing?.remplace}
+      onClose={() => setReplacingId(null)}
+      onSelect={(e) => {
+        if (!replacingId || !replacingPlanned) return;
+        swapExercise(replacingId, { exerciceId: e.id, exerciceNom: e.nom, remplace: replacingPlanned.exerciceNom }, "");
+      }}
+      onRestore={() => {
+        if (!replacingId || !replacingPlanned) return;
+        swapExercise(
+          replacingId,
+          { exerciceId: replacingPlanned.exerciceId, exerciceNom: replacingPlanned.exerciceNom, remplace: undefined },
+          replacingPlanned.poidsIndicatif ?? "",
+        );
+      }}
+    />
+
     {restTimer.active && (
       <RestTimerBar
         secondsLeft={restTimer.secondsLeft}
@@ -510,6 +581,20 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     shadowOffset: { width: 0, height: 4 },
     elevation: 2,
+  },
+
+  replaceRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingVertical: 8,
+  },
+
+  replaceText: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: "600",
+    color: Colors.primary,
   },
 
   blocNom: {

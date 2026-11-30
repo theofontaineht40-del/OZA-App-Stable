@@ -655,6 +655,9 @@ export default function SportifDetailScreen() {
                   {session.exerciseLogs!.map((log, i) => (
                     <View key={i} style={styles.sessionExerciseRow}>
                       <Text style={styles.sessionExerciseName}>{log.exerciceNom}</Text>
+                      {!!log.remplace && (
+                        <Text style={styles.sessionSetLine}>Remplacé par le sportif · prévu : {log.remplace}</Text>
+                      )}
                       {log.sets && log.sets.length > 0 ? (
                         log.sets.map((set, si) => (
                           <Text key={si} style={styles.sessionSetLine}>

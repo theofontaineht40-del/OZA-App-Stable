@@ -109,6 +109,9 @@ const styles = StyleSheet.create({
 
   fieldCol: {
     flex: 1,
+    // Sans ça, sur le web un champ de saisie garde sa largeur par défaut et
+    // pousse la colonne « Poids » hors de l'écran d'un téléphone.
+    minWidth: 0,
   },
 
   removeCol: {

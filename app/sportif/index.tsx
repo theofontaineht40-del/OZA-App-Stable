@@ -463,6 +463,7 @@ export default function SportifHome() {
           goalProgress={goalProgress}
           onPressGoal={() => router.push("/sportif/objectif")}
           onPressHistory={() => router.push("/sportif/historique")}
+          onPressBilan={() => router.push("/sportif/bilan")}
         />
 
         <TouchableOpacity

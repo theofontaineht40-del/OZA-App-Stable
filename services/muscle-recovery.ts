@@ -34,13 +34,8 @@ export type MuscleRecovery = {
   sessions14: number;
 };
 
-type LogLike = { exerciceNom: string; seriesReelles: string; complete: boolean };
+type LogLike = { exerciceNom: string; complete: boolean };
 type SessionLike = { date: string; exerciseLogs: LogLike[] | null };
-
-const toNumber = (v: string | undefined) => {
-  const n = parseFloat((v ?? "").replace(",", "."));
-  return Number.isFinite(n) ? n : 0;
-};
 
 function dayIndex(key: string): number {
   const [y, m, d] = key.split("-").map(Number);
@@ -58,9 +53,9 @@ export function stateFor(daysSince: number | null): RecoveryState {
   return "frais";
 }
 
-// Un exercice compte s'il a été réellement fait (au moins une série saisie, ou
-// marqué terminé). Un exercice seulement prévu ne fatigue personne.
-const wasDone = (log: LogLike) => log.complete || toNumber(log.seriesReelles) > 0;
+// Un exercice compte seulement s'il a été coché « fait » : l'écran de séance
+// enregistre aussi les exercices non faits, avec leurs séries pré-remplies.
+const wasDone = (log: LogLike) => log.complete;
 
 export function computeMuscleRecovery(
   sessions: SessionLike[],

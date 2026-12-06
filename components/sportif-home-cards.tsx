@@ -121,6 +121,7 @@ export function ProgressCard({
   goalProgress,
   onPressGoal,
   onPressHistory,
+  onPressBilan,
 }: {
   weekDone: number;
   weekTotal: number | null; // null = pas de planning, on affiche seulement le nombre
@@ -128,6 +129,7 @@ export function ProgressCard({
   goalProgress: number | null; // 0..1
   onPressGoal: () => void;
   onPressHistory: () => void;
+  onPressBilan?: () => void;
 }) {
   const weekRatio = weekTotal && weekTotal > 0 ? Math.min(weekDone / weekTotal, 1) : null;
   return (
@@ -166,6 +168,13 @@ export function ProgressCard({
           </View>
         )}
       </TouchableOpacity>
+
+      {onPressBilan && (
+        <TouchableOpacity style={{ flexDirection: "row", alignItems: "center", gap: 6, marginTop: 16 }} onPress={onPressBilan} activeOpacity={0.8}>
+          <Ionicons name="stats-chart-outline" size={16} color={Colors.primary} />
+          <Text style={styles.goalEmptyText}>Voir mon bilan de la semaine</Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 }

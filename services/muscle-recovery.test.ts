@@ -7,7 +7,7 @@ import { computeMuscleRecovery, daysBetween, daysLabel, stateFor } from "./muscl
 const resolve = (name: string): MuscleGroup[] =>
   ({ Squat: ["quadriceps", "glutes"], "Développé couché": ["chest", "triceps"] } as Record<string, MuscleGroup[]>)[name] ?? [];
 
-const log = (exerciceNom: string, seriesReelles = "3", complete = true) => ({ exerciceNom, seriesReelles, complete });
+const log = (exerciceNom: string, complete = true) => ({ exerciceNom, complete });
 
 test("jours entre deux dates, mois et années compris", () => {
   assert.equal(daysBetween("2026-11-20", "2026-11-22"), 2);
@@ -44,8 +44,8 @@ test("chaque muscle prend la date de sa dernière séance", () => {
   assert.equal(res[0].daysSince, 2);
 });
 
-test("un exercice seulement prévu (aucune série faite) ne compte pas", () => {
-  const res = computeMuscleRecovery([{ date: "2026-11-21", exerciseLogs: [log("Squat", "0", false)] }], resolve, "2026-11-22");
+test("un exercice non coché « fait » ne compte pas, même avec des séries pré-remplies", () => {
+  const res = computeMuscleRecovery([{ date: "2026-11-21", exerciseLogs: [log("Squat", false)] }], resolve, "2026-11-22");
   assert.equal(res.length, 0);
 });
 

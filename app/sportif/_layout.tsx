@@ -66,6 +66,7 @@ export default function SportifTabsLayout() {
       <Tabs.Screen name="analyse" options={{ href: null }} />
       <Tabs.Screen name="bien-etre" options={{ href: null }} />
       <Tabs.Screen name="historique" options={{ href: null }} />
+      <Tabs.Screen name="bilan" options={{ href: null }} />
       <Tabs.Screen name="programme/[id]" options={{ href: null }} />
       <Tabs.Screen name="oza/[sportId]" options={{ href: null }} />
       <Tabs.Screen name="oza/programme/[programId]" options={{ href: null }} />

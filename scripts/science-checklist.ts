@@ -37,6 +37,13 @@ function line(r: ScienceRule): string {
 }
 
 const coach = RULES.filter((r) => r.id.split("-")[1] === "coach");
+
+// Règles qui débloquent la génération des programmes de musculation (masse et
+// force maximale : séries, répétitions, intensité, repos, temps sous tension,
+// RPE, volume par muscle et fréquence). Présentées en premier.
+const PRIORITY = /^(B-coach-(masse|force-maximale)-(series|repetitions|intensite|repos|tstt|rpe)|A-coach-series-muscle-|C-coach-(hypertrophie|force-max)-)/;
+const priority = coach.filter((r) => PRIORITY.test(r.id));
+const others = coach.filter((r) => !PRIORITY.test(r.id));
 const out: string[] = [];
 out.push("# Règles de coach à valider");
 out.push("");
@@ -48,8 +55,18 @@ out.push("- `[ ]` : pas encore relue, rien ne change");
 out.push("");
 out.push('Quand tu as fini, dis « applique la validation » : le script enregistre ton nom et la date du jour sur chaque règle cochée. Rien n\'est validé avant ça.');
 out.push("");
+out.push(`## Commence ici : masse et force maximale (${priority.length} règles)`);
+out.push("");
+out.push("Ces règles suffisent pour que je régénère les programmes de musculation avec ta méthode. Les autres peuvent attendre.");
+out.push("");
+for (const r of priority) out.push(line(r));
+out.push("");
+out.push("---");
+out.push("");
+out.push(`# Les autres règles (${others.length})`);
+out.push("");
 for (const c of CATEGORIES) {
-  const rs = coach.filter((r) => r.category === c.key);
+  const rs = others.filter((r) => r.category === c.key);
   if (!rs.length) continue;
   out.push(`## ${c.key} — ${c.label} (${rs.length})`);
   out.push("");

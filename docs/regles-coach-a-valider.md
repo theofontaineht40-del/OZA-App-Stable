@@ -8,7 +8,9 @@ Généré automatiquement (109 règles issues des cours ProSportConcept). Ne mod
 
 Quand tu as fini, dis « applique la validation » : le script enregistre ton nom et la date du jour sur chaque règle cochée. Rien n'est validé avant ça.
 
-## A — Volume par groupe musculaire (3)
+## Commence ici : masse et force maximale (18 règles)
+
+Ces règles suffisent pour que je régénère les programmes de musculation avec ta méthode. Les autres peuvent attendre.
 
 - [ ] `A-coach-series-muscle-split` — **Séries par muscle (hypertrophie, split)** : 6 à 12 séries/muscle/séance
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
@@ -19,9 +21,6 @@ Quand tu as fini, dis « applique la validation » : le script enregistre ton no
 - [ ] `A-coach-series-muscle-full-body` — **Séries par muscle (hypertrophie, full body)** : 3 à 6 séries/muscle/séance
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : Confirmé par le coach (2026-11-21) : par séance. Source : cours ProSportConcept (C. Damien), « Hypertrophie ».
-
-## B — Intensité, répétitions, RPE/RIR, repos (40)
-
 - [ ] `B-coach-force-maximale-series` — **Séries par exercice : Force maximale** : 3 à 5 séries
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
@@ -37,6 +36,43 @@ Quand tu as fini, dis « applique la validation » : le script enregistre ton no
 - [ ] `B-coach-force-maximale-tstt` — **Temps sous tension total d'une série (TSTT) : Force maximale** : 0 à 20 s
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : TSTT = temps sous tension d'une répétition × nombre de répétitions. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation » et « Hypertrophie ».
+- [ ] `B-coach-masse-series` — **Séries par exercice : Masse (hypertrophie myofibrillaire)** : 2 à 4 séries
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : Pour la masse et le volume : 2 à 4 séries par exercice en split ou full body, 3 à 8 en half body (cours hypertrophie). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
+- [ ] `B-coach-masse-repetitions` — **Répétitions par série : Masse (hypertrophie myofibrillaire)** : 6 à 10 répétitions
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : 6 à 10 RM. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
+- [ ] `B-coach-masse-intensite` — **Intensité : Masse (hypertrophie myofibrillaire)** : 65 à 80 % 1RM
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
+- [ ] `B-coach-masse-repos` — **Repos entre séries : Masse (hypertrophie myofibrillaire)** : 90 à 180 s
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
+- [ ] `B-coach-masse-tstt` — **Temps sous tension total d'une série (TSTT) : Masse (hypertrophie myofibrillaire)** : 20 à 40 s
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : TSTT = temps sous tension d'une répétition × nombre de répétitions. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation » et « Hypertrophie ».
+- [ ] `B-coach-force-maximale-rpe` — **RPE : force maximale** : 8 à 9.5 RPE (0-10)
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : Proche du RM. Source : cours ProSportConcept (C. Damien), « Méthode de développement de la force maximale ».
+- [ ] `B-coach-masse-rpe` — **RPE : masse (hypertrophie myofibrillaire)** : 9 à 10 RPE (0-10)
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : Confirmé par le coach (2026-11-21) : RPE 9 à 10. Source : cours ProSportConcept (C. Damien), « Hypertrophie » (tableau d'entraînement).
+- [ ] `C-coach-hypertrophie-passages-semaine` — **Passages par groupe musculaire (hypertrophie)** : 2 fois/semaine
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : Source : cours ProSportConcept (C. Damien), « Planification » et « Gestion de l'effort ».
+- [ ] `C-coach-hypertrophie-seances-semaine` — **Séances d'hypertrophie par semaine** : 4 à 5 séances/semaine
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : Source : cours ProSportConcept (C. Damien), « Hypertrophie » (séances idéales : 4 à 5) et « Planification » (jusqu'à 5).
+- [ ] `C-coach-force-max-frequence-groupe` — **Séances de force max par groupe musculaire** : 1 à 2 séances/semaine
+  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
+  - Note : Source : cours ProSportConcept (C. Damien), « Planification ».
+
+---
+
+# Les autres règles (91)
+
+## B — Intensité, répétitions, RPE/RIR, repos (28)
+
 - [ ] `B-coach-puissance-series` — **Séries par exercice : Puissance** : 4 à 6 séries
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
@@ -88,21 +124,6 @@ Quand tu as fini, dis « applique la validation » : le script enregistre ton no
 - [ ] `B-coach-explosivite-repos` — **Repos entre séries : Explosivité** : 45 à 90 s
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
-- [ ] `B-coach-masse-series` — **Séries par exercice : Masse (hypertrophie myofibrillaire)** : 2 à 4 séries
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : Pour la masse et le volume : 2 à 4 séries par exercice en split ou full body, 3 à 8 en half body (cours hypertrophie). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
-- [ ] `B-coach-masse-repetitions` — **Répétitions par série : Masse (hypertrophie myofibrillaire)** : 6 à 10 répétitions
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : 6 à 10 RM. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
-- [ ] `B-coach-masse-intensite` — **Intensité : Masse (hypertrophie myofibrillaire)** : 65 à 80 % 1RM
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
-- [ ] `B-coach-masse-repos` — **Repos entre séries : Masse (hypertrophie myofibrillaire)** : 90 à 180 s
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
-- [ ] `B-coach-masse-tstt` — **Temps sous tension total d'une série (TSTT) : Masse (hypertrophie myofibrillaire)** : 20 à 40 s
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : TSTT = temps sous tension d'une répétition × nombre de répétitions. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation » et « Hypertrophie ».
 - [ ] `B-coach-volume-series` — **Séries par exercice : Volume (hypertrophie sarcoplasmique)** : 2 à 4 séries
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : Pour la masse et le volume : 2 à 4 séries par exercice en split ou full body, 3 à 8 en half body (cours hypertrophie). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».
@@ -118,12 +139,6 @@ Quand tu as fini, dis « applique la validation » : le script enregistre ton no
 - [ ] `B-coach-volume-tstt` — **Temps sous tension total d'une série (TSTT) : Volume (hypertrophie sarcoplasmique)** : 40 à 60 s
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : TSTT = temps sous tension d'une répétition × nombre de répétitions. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation » et « Hypertrophie ».
-- [ ] `B-coach-force-maximale-rpe` — **RPE : force maximale** : 8 à 9.5 RPE (0-10)
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : Proche du RM. Source : cours ProSportConcept (C. Damien), « Méthode de développement de la force maximale ».
-- [ ] `B-coach-masse-rpe` — **RPE : masse (hypertrophie myofibrillaire)** : 9 à 10 RPE (0-10)
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : Confirmé par le coach (2026-11-21) : RPE 9 à 10. Source : cours ProSportConcept (C. Damien), « Hypertrophie » (tableau d'entraînement).
 - [ ] `B-coach-volume-rpe` — **RPE : volume (hypertrophie sarcoplasmique)** : 9 à 10 RPE (0-10)
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : Confirmé par le coach (2026-11-21) : RPE 9 à 10. Source : cours ProSportConcept (C. Damien), « Hypertrophie » (tableau d'entraînement).
@@ -143,17 +158,8 @@ Quand tu as fini, dis « applique la validation » : le script enregistre ton no
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : Source : cours ProSportConcept (C. Damien), « Méthode de développement de la force maximale ».
 
-## C — Fréquence et répartition (6)
+## C — Fréquence et répartition (3)
 
-- [ ] `C-coach-hypertrophie-passages-semaine` — **Passages par groupe musculaire (hypertrophie)** : 2 fois/semaine
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : Source : cours ProSportConcept (C. Damien), « Planification » et « Gestion de l'effort ».
-- [ ] `C-coach-hypertrophie-seances-semaine` — **Séances d'hypertrophie par semaine** : 4 à 5 séances/semaine
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : Source : cours ProSportConcept (C. Damien), « Hypertrophie » (séances idéales : 4 à 5) et « Planification » (jusqu'à 5).
-- [ ] `C-coach-force-max-frequence-groupe` — **Séances de force max par groupe musculaire** : 1 à 2 séances/semaine
-  - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
-  - Note : Source : cours ProSportConcept (C. Damien), « Planification ».
 - [ ] `C-coach-effort-dynamique-frequence-groupe` — **Séances d'effort dynamique par groupe musculaire** : 2 séances/semaine
   - Conditions : Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.
   - Note : Source : cours ProSportConcept (C. Damien), « Planification ».

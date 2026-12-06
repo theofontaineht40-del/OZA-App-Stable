@@ -51,3 +51,12 @@ Ils seront régénérés par le moteur à partir des règles que tu valides.
 5. Zone orange de l'ACWR (1,3 à 1,4 ou 1,3 à 1,5) : **pas de réponse reçue**, la règle de vigilance garde 1,3 à 1,5.
 
 Documents non exploités pour les règles (peu de valeurs chiffrées) : échauffement, étirements, mobilité, biomécanique, anatomie par le mouvement, préparation mentale, montée en charge et parade, renforcement, fiche d'auto-évaluation UC4, 5 piliers du bien-être.
+
+## Relecture des 4 cours du 2026-12-06 (objectifs et paramètres d'effort, efforts balistiques, force max, patterns et poussées)
+
+- **Intensité en force maximale** : le cours de force max précise « 85 à 100 % en concentrique » et « 100 à 120 % en excentrique seul ». Le tableau de synthèse du cours « objectifs » écrit 85 à 120 % sans distinguer. La règle validée `B-coach-force-maximale-intensite` (85 à 120 %) mélange donc les deux ; le brouillon `B-coach-excentrique-supramaximal-intensite` (100 à 120 %) porte déjà la partie excentrique. En attente de la décision du coach.
+- **Excentrique supra-maximal** : séances espacées de 6 jours minimum, aucune séance de force pendant la récupération ; ratio bénéfice/risque jugé défavorable, déconseillé sur squat. Déjà importé.
+- **VBT (vitesse de barre)** : 4 règles brouillon ajoutées (`B-coach-vbt-*-vitesse`), nécessitent un encodeur linéaire.
+- **Non importé en règles (outils de calcul)** : table de Berger (% du 1RM ↔ répétitions), formules d'Epley et de Brzycki pour estimer le 1RM, table RPE ↔ répétitions de marge. À utiliser dans le moteur quand le sportif ne connaît pas son 1RM.
+- **Efforts balistiques** : le PDF est presque entièrement composé d'images (définitions explosivité / vitesse / puissance, P = F × V, tests CMJ) ; aucun paramètre chiffré nouveau. Les paramètres balistiques viennent du tableau de synthèse du cours « objectifs » (déjà importé : puissance, force-vitesse, explosivité). Pas de TSTT pour ces objectifs, seul le « X » (intention explosive) compte.
+- **Patterns et poussées** : déjà couvert (liste des patterns) ; le reste est technique (placement, respiration, variantes du développé) et n'a pas de valeur chiffrable pour le moteur.

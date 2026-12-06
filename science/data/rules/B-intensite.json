@@ -1667,5 +1667,97 @@
     "status": "brouillon",
     "version": 1,
     "notes": "Source : cours ProSportConcept (C. Damien), « Méthode de développement de la force maximale »."
+  },
+  {
+    "id": "B-coach-vbt-force-maximale-vitesse",
+    "category": "B",
+    "parameter": "Vitesse moyenne de la barre (VBT) : Force maximale / absolue",
+    "unit": "m/s",
+    "value": {
+      "min": null,
+      "recommended": null,
+      "max": 0.5
+    },
+    "sportIds": "*",
+    "target": {
+      "kind": "quality",
+      "id": "force-maximale"
+    },
+    "evidence": "opinion",
+    "sourceIds": [],
+    "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
+    "conditions": "Exige un encodeur linéaire (mesure de la vitesse moyenne) ; ne se mesure pas sans capteur.",
+    "status": "brouillon",
+    "version": 1,
+    "notes": "Correspond à 85 à 100 % du 1RM environ. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort » (intensité en vitesse, VBT), importé le 2026-12-06."
+  },
+  {
+    "id": "B-coach-vbt-force-vitesse-vitesse",
+    "category": "B",
+    "parameter": "Vitesse moyenne de la barre (VBT) : Force-vitesse / hypertrophie",
+    "unit": "m/s",
+    "value": {
+      "min": 0.5,
+      "recommended": null,
+      "max": 0.8
+    },
+    "sportIds": "*",
+    "target": {
+      "kind": "quality",
+      "id": "force-vitesse"
+    },
+    "evidence": "opinion",
+    "sourceIds": [],
+    "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
+    "conditions": "Exige un encodeur linéaire (mesure de la vitesse moyenne) ; ne se mesure pas sans capteur.",
+    "status": "brouillon",
+    "version": 1,
+    "notes": "Correspond à 65 à 85 % du 1RM environ. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort » (intensité en vitesse, VBT), importé le 2026-12-06."
+  },
+  {
+    "id": "B-coach-vbt-puissance-vitesse",
+    "category": "B",
+    "parameter": "Vitesse moyenne de la barre (VBT) : Puissance / speed-strength",
+    "unit": "m/s",
+    "value": {
+      "min": 0.8,
+      "recommended": null,
+      "max": 1.1
+    },
+    "sportIds": "*",
+    "target": {
+      "kind": "quality",
+      "id": "puissance"
+    },
+    "evidence": "opinion",
+    "sourceIds": [],
+    "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
+    "conditions": "Exige un encodeur linéaire (mesure de la vitesse moyenne) ; ne se mesure pas sans capteur.",
+    "status": "brouillon",
+    "version": 1,
+    "notes": "Correspond à 40 à 70 % du 1RM environ. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort » (intensité en vitesse, VBT), importé le 2026-12-06."
+  },
+  {
+    "id": "B-coach-vbt-explosivite-vitesse",
+    "category": "B",
+    "parameter": "Vitesse moyenne de la barre (VBT) : Vitesse / explosivité",
+    "unit": "m/s",
+    "value": {
+      "min": 1.1,
+      "recommended": null,
+      "max": null
+    },
+    "sportIds": "*",
+    "target": {
+      "kind": "quality",
+      "id": "explosivite"
+    },
+    "evidence": "opinion",
+    "sourceIds": [],
+    "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
+    "conditions": "Exige un encodeur linéaire (mesure de la vitesse moyenne) ; ne se mesure pas sans capteur.",
+    "status": "brouillon",
+    "version": 1,
+    "notes": "Correspond à moins de 40 % du 1RM ; le cours indique « > 1,10 – 1,30+ ». Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort » (intensité en vitesse, VBT), importé le 2026-12-06."
   }
 ]

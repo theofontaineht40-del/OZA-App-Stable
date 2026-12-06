@@ -3,7 +3,16 @@ import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-nativ
 
 import { Colors } from "../constants/colors";
 
-export type SetEntry = { repetitions: string; charge: string };
+// rpe : effort ressenti de la série (0 à 10), facultatif. Absent des séances
+// enregistrées avant son ajout ; jamais `undefined` explicite (Firestore le refuse).
+export type SetEntry = { repetitions: string; charge: string; rpe?: string };
+
+// Garde un nombre de 0 à 10, avec une décimale (8, 8.5, 8,5).
+function cleanRpe(text: string): string {
+  const t = text.replace(/[^0-9.,]/g, "").slice(0, 4);
+  const n = parseFloat(t.replace(",", "."));
+  return Number.isFinite(n) && n > 10 ? "10" : t;
+}
 
 // Saisie série par série (comme Hevy) plutôt qu'un seul champ agrégé pour
 // tout l'exercice — le poids/nombre de répétitions varie souvent d'une
@@ -35,6 +44,7 @@ export default function ExerciseSetEditor({
         <Text style={[styles.headerCell, styles.numCol]} />
         <Text style={[styles.headerCell, styles.fieldCol]}>Répétitions</Text>
         <Text style={[styles.headerCell, styles.fieldCol]}>Poids (kg)</Text>
+        <Text style={[styles.headerCell, styles.rpeCol]}>RPE</Text>
         <View style={styles.removeCol} />
       </View>
 
@@ -53,6 +63,15 @@ export default function ExerciseSetEditor({
             keyboardType="numeric"
             value={set.charge}
             onChangeText={(t) => updateSet(i, { charge: t })}
+          />
+          <TextInput
+            placeholderTextColor={Colors.textSecondary}
+            style={[styles.input, styles.rpeCol]}
+            keyboardType="decimal-pad"
+            placeholder="–"
+            value={set.rpe ?? ""}
+            onChangeText={(t) => updateSet(i, { rpe: cleanRpe(t) })}
+            accessibilityLabel={`RPE de la série ${i + 1}`}
           />
           <View style={styles.removeCol}>
             {sets.length > 1 && (
@@ -111,6 +130,11 @@ const styles = StyleSheet.create({
     flex: 1,
     // Sans ça, sur le web un champ de saisie garde sa largeur par défaut et
     // pousse la colonne « Poids » hors de l'écran d'un téléphone.
+    minWidth: 0,
+  },
+
+  rpeCol: {
+    width: 46,
     minWidth: 0,
   },
 

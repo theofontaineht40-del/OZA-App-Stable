@@ -663,6 +663,7 @@ export default function SportifDetailScreen() {
                           <Text key={si} style={styles.sessionSetLine}>
                             Série {si + 1} — {set.repetitions || "—"} reps
                             {set.charge ? ` × ${set.charge} kg` : ""}
+                            {set.rpe ? ` · RPE ${set.rpe}` : ""}
                           </Text>
                         ))
                       ) : (

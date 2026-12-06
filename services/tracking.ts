@@ -97,6 +97,8 @@ export async function getMySportifs(coachUid: string): Promise<SportifSummary[]>
 export type SetLog = {
   repetitions: string;
   charge: string;
+  // Effort ressenti de la série (0 à 10), facultatif.
+  rpe?: string;
 };
 
 export type ExerciseLog = {

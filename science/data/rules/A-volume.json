@@ -696,9 +696,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Confirmé par le coach (2026-11-21) : par séance. Source : cours ProSportConcept (C. Damien), « Hypertrophie »."
+    "notes": "Confirmé par le coach (2026-11-21) : par séance. Source : cours ProSportConcept (C. Damien), « Hypertrophie ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "A-coach-series-muscle-half-body",
@@ -719,9 +721,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Confirmé par le coach (2026-11-21) : par séance. Source : cours ProSportConcept (C. Damien), « Hypertrophie »."
+    "notes": "Confirmé par le coach (2026-11-21) : par séance. Source : cours ProSportConcept (C. Damien), « Hypertrophie ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "A-coach-series-muscle-full-body",
@@ -742,8 +746,10 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Confirmé par le coach (2026-11-21) : par séance. Source : cours ProSportConcept (C. Damien), « Hypertrophie »."
+    "notes": "Confirmé par le coach (2026-11-21) : par séance. Source : cours ProSportConcept (C. Damien), « Hypertrophie ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   }
 ]

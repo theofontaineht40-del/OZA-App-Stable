@@ -743,9 +743,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort »."
+    "notes": "Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-force-maximale-repetitions",
@@ -766,9 +768,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "1 à 6 RM. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort »."
+    "notes": "1 à 6 RM. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-force-maximale-intensite",
@@ -789,9 +793,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Au-delà de 100 % : travail excentrique seul (100 à 120 %). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort »."
+    "notes": "Au-delà de 100 % : travail excentrique seul (100 à 120 %). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-force-maximale-repos",
@@ -812,9 +818,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Jusqu'à 10 minutes lors d'une séance très lourde ; 3 minutes = récupération incomplète (cours force max). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ». Confirmé par le coach (2026-11-21) : 3 à 8 min."
+    "notes": "Jusqu'à 10 minutes lors d'une séance très lourde ; 3 minutes = récupération incomplète (cours force max). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ». Confirmé par le coach (2026-11-21) : 3 à 8 min.",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-force-maximale-tstt",
@@ -835,9 +843,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "TSTT = temps sous tension d'une répétition × nombre de répétitions. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation » et « Hypertrophie »."
+    "notes": "TSTT = temps sous tension d'une répétition × nombre de répétitions. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation » et « Hypertrophie ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-puissance-series",
@@ -1249,9 +1259,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Pour la masse et le volume : 2 à 4 séries par exercice en split ou full body, 3 à 8 en half body (cours hypertrophie). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort »."
+    "notes": "Pour la masse et le volume : 2 à 4 séries par exercice en split ou full body, 3 à 8 en half body (cours hypertrophie). Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-masse-repetitions",
@@ -1272,9 +1284,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "6 à 10 RM. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort »."
+    "notes": "6 à 10 RM. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-masse-intensite",
@@ -1295,9 +1309,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort »."
+    "notes": "Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-masse-repos",
@@ -1318,9 +1334,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort »."
+    "notes": "Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation et paramètres d'effort ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-masse-tstt",
@@ -1341,9 +1359,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "TSTT = temps sous tension d'une répétition × nombre de répétitions. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation » et « Hypertrophie »."
+    "notes": "TSTT = temps sous tension d'une répétition × nombre de répétitions. Source : cours ProSportConcept (C. Damien), « Les objectifs en musculation » et « Hypertrophie ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-volume-series",
@@ -1479,9 +1499,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Proche du RM. Source : cours ProSportConcept (C. Damien), « Méthode de développement de la force maximale »."
+    "notes": "Proche du RM. Source : cours ProSportConcept (C. Damien), « Méthode de développement de la force maximale ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-masse-rpe",
@@ -1502,9 +1524,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Confirmé par le coach (2026-11-21) : RPE 9 à 10. Source : cours ProSportConcept (C. Damien), « Hypertrophie » (tableau d'entraînement)."
+    "notes": "Confirmé par le coach (2026-11-21) : RPE 9 à 10. Source : cours ProSportConcept (C. Damien), « Hypertrophie » (tableau d'entraînement).",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "B-coach-volume-rpe",

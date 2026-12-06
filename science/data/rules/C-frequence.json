@@ -144,9 +144,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Source : cours ProSportConcept (C. Damien), « Planification » et « Gestion de l'effort »."
+    "notes": "Source : cours ProSportConcept (C. Damien), « Planification » et « Gestion de l'effort ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "C-coach-hypertrophie-seances-semaine",
@@ -167,9 +169,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Source : cours ProSportConcept (C. Damien), « Hypertrophie » (séances idéales : 4 à 5) et « Planification » (jusqu'à 5)."
+    "notes": "Source : cours ProSportConcept (C. Damien), « Hypertrophie » (séances idéales : 4 à 5) et « Planification » (jusqu'à 5).",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "C-coach-force-max-frequence-groupe",
@@ -190,9 +194,11 @@
     "sourceIds": [],
     "limits": "Règle de coach (méthode ProSportConcept, cours de C. Damien) : niveau de preuve « opinion d'experts », pas une étude.",
     "conditions": "Adultes sains ; à individualiser selon le niveau, la forme du jour et la récupération.",
-    "status": "brouillon",
+    "status": "valide",
     "version": 1,
-    "notes": "Source : cours ProSportConcept (C. Damien), « Planification »."
+    "notes": "Source : cours ProSportConcept (C. Damien), « Planification ».",
+    "validatedBy": "Theo Fontaine",
+    "validatedAt": "2026-12-06"
   },
   {
     "id": "C-coach-effort-dynamique-frequence-groupe",
